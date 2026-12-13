@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IronPulse Fitness — Fee Dues</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Left Sidebar Navigation (Exact Shell Parity) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fitness_center</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">IRONPULSE</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Owner Admin</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto" aria-label="Admin">
+          <a href="admin.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-lg whitespace-nowrap">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span> Overview</span>
+          </a>
+          <a href="admin-fee-dues.html" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span> Fee Dues</span>
+            <span id="sidebar-due-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-sm bg-light-error text-light-on-error font-label text-label-md tabular-nums">7</span>
+          </a>
+          <a href="admin-analytics.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_up</span> Analytics
+          </a>
+          <a href="admin-offers.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_offer</span> Holiday Offers
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Shift Status</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Morning Shift · 34 checked in</span>
+          </div>
+        </div>
+        <a href="index.html" class="inline-flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary font-label text-label-md">
+          <span>View Public Website</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl pb-24 flex flex-col gap-gutter-xl max-w-7xl">
+
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Fee Dues &amp; Overdue Ledger
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Track exact months and days overdue for every member and send instant payment reminders
+          </p>
+        </div>
+
+        <button id="bulk-reminder-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Send All Due Reminders</span>
+        </button>
+      </header>
+
+      <!-- Summary Metrics -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+        <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Pending Amount</span>
+          <span id="total-due-amount" class="font-headline text-headline-lg text-light-error tabular-nums" data-design-text-token="headline-lg">₹11,393</span>
+          <span id="total-due-members-text" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Across 7 overdue members</span>
+        </article>
+
+        <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Overdue &gt; 1 Month</span>
+          <span id="kpi-month-plus" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">4</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Priority follow-up needed</span>
+        </article>
+
+        <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Overdue 1–30 Days</span>
+          <span id="kpi-under-month" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">3</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Recently expired plans</span>
+        </article>
+
+        <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Collected Today</span>
+          <span id="collected-today" class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">₹3,197</span>
+          <span id="renewals-today-text" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">3 renewals logged</span>
+        </article>
+      </section>
+
+      <!-- Fee Due Table Card -->
+      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Overdue Duration Filters">
+            <button type="button" role="tab" aria-selected="true" data-bucket="all" class="due-tab px-gutter-md py-gutter-xs rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md">All Due (7)</button>
+            <button type="button" role="tab" aria-selected="false" data-bucket="month_plus" class="due-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">1+ Month Due (4)</button>
+            <button type="button" role="tab" aria-selected="false" data-bucket="under_month" class="due-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Under 30 Days (3)</button>
+          </div>
+
+          <search class="relative flex items-center">
+            <label for="due-search" class="visually-hidden">Search overdue member</label>
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none">search</span>
+            <input id="due-search" type="search" placeholder="Search member or phone..." class="rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </search>
+        </div>
+
+        <div tabindex="0" role="region" aria-label="Overdue Members Table" class="w-full overflow-x-auto rounded border border-light-outline-variant">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Member</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Plan &amp; Fee</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Expired On</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Due Duration</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="due-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="due-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 rounded bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm font-body text-body-md"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      var appState = null;
+      var activeBucket = 'all';
+      var clearedIds = {};
+
+      function renderDueView() {
+        if (!appState) return;
+        var s = appState.summary;
+        var q = (document.getElementById('due-search').value || '').toLowerCase();
+
+        document.getElementById('sidebar-due-count').textContent = s.dueCount;
+        document.getElementById('total-due-amount').textContent = window.IronPulse.formatINR(s.pendingDueAmount);
+        document.getElementById('total-due-members-text').textContent = 'Across ' + s.dueCount + ' overdue members';
+        document.getElementById('kpi-month-plus').textContent = s.dueMonthPlusCount;
+        document.getElementById('kpi-under-month').textContent = s.dueUnderMonthCount;
+        document.getElementById('collected-today').textContent = window.IronPulse.formatINR(s.collectedToday);
+        document.getElementById('renewals-today-text').textContent = s.renewalsToday + ' renewals logged';
+
+        document.querySelector('[data-bucket="all"]').textContent = 'All Due (' + s.dueCount + ')';
+        document.querySelector('[data-bucket="month_plus"]').textContent = '1+ Month Due (' + s.dueMonthPlusCount + ')';
+        document.querySelector('[data-bucket="under_month"]').textContent = 'Under 30 Days (' + s.dueUnderMonthCount + ')';
+
+        var ledgerMembers = (appState.members || []).filter(function (m) {
+          return m.status === 'due' || clearedIds[m.id];
+        });
+
+        var rows = ledgerMembers.filter(function (m) {
+          var isPaid = m.status !== 'due';
+          var matchBucket = activeBucket === 'all' || m.bucket === activeBucket || (isPaid && activeBucket === 'all');
+          var matchSearch = m.name.toLowerCase().includes(q) || m.phone.toLowerCase().includes(q);
+          return matchBucket && matchSearch;
+        });
+
+        var tbody = document.getElementById('due-tbody');
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="px-gutter-md py-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">No overdue members in this filter.</td></tr>';
+          return;
+        }
+
+        var esc = window.IronPulse.escapeHtml;
+        tbody.innerHTML = rows.map(function (m) {
+          var isPaid = m.status !== 'due';
+          var feeVal = isPaid ? (clearedIds[m.id] || m.amount) : m.amount;
+          return (
+            '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+              '<td class="px-gutter-md py-gutter-md"><div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">' + esc(m.name) + '</span><span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">' + esc(m.phone) + '</span></div></td>' +
+              '<td class="px-gutter-md py-gutter-md"><div class="flex flex-col"><span class="font-body text-body-md text-light-on-surface">' + esc(m.plan) + '</span><span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">' + window.IronPulse.formatINR(feeVal) + '</span></div></td>' +
+              '<td class="px-gutter-md py-gutter-md font-mono text-mono-md text-light-on-surface-variant tabular-nums">' + esc(m.expiry) + '</td>' +
+              '<td class="px-gutter-md py-gutter-md"><span class="inline-flex px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-md tabular-nums ' + (isPaid ? 'bg-success-container text-on-success-container' : 'bg-light-error-container text-light-on-error-container') + '">' + (isPaid ? 'Paid today' : esc(m.overdue)) + '</span></td>' +
+              '<td class="px-gutter-md py-gutter-md text-right">' +
+                (isPaid
+                  ? '<span class="font-body text-body-sm text-success">Cleared</span>'
+                  : '<div class="inline-flex items-center gap-gutter-xs"><button type="button" data-action="pay" data-id="' + esc(m.id) + '" class="px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Mark Paid</button><button type="button" data-action="remind" data-id="' + esc(m.id) + '" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:border-light-primary">Remind</button></div>') +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      document.querySelectorAll('.due-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeBucket = btn.getAttribute('data-bucket');
+          document.querySelectorAll('.due-tab').forEach(function (el) {
+            el.setAttribute('aria-selected', 'false');
+            el.className = 'due-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md';
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'due-tab px-gutter-md py-gutter-xs rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md';
+          renderDueView();
+        });
+      });
+
+      document.getElementById('due-search').addEventListener('input', renderDueView);
+
+      document.getElementById('due-tbody').addEventListener('click', async function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+        var id = btn.getAttribute('data-id');
+        btn.disabled = true;
+        try {
+          if (action === 'pay') {
+            var res = await window.IronPulse.api.markPaid(id);
+            clearedIds[res.member.id] = res.paidAmount;
+            appState = res.state;
+            renderDueView();
+            window.IronPulse.showToast('due-toast', 'Marked ' + res.member.name + ' as paid (' + window.IronPulse.formatINR(res.paidAmount) + ')');
+          } else if (action === 'remind') {
+            var rRes = await window.IronPulse.api.sendReminder(id);
+            appState = rRes.state;
+            window.IronPulse.showToast('due-toast', 'WhatsApp fee reminder sent to ' + rRes.member.name);
+          }
+        } catch (err) {
+          window.IronPulse.showToast('due-toast', err.message || 'Action failed');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('bulk-reminder-btn').addEventListener('click', async function () {
+        try {
+          var res = await window.IronPulse.api.sendReminder('all');
+          appState = res.state;
+          window.IronPulse.showToast('due-toast', 'Queued WhatsApp fee reminders for ' + res.count + ' overdue members');
+        } catch (err) {
+          window.IronPulse.showToast('due-toast', err.message || 'Failed to send reminders');
+        }
+      });
+
+      window.IronPulse.api.getState().then(function (state) {
+        appState = state;
+        renderDueView();
+      });
+    })();
+  </script>
+</body>
+</html>

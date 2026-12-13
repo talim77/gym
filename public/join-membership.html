@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IronPulse Fitness — Join Membership Plan</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Task Flow Contextual Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-5xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="index.html#plans" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          <span>Back to Plans</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fitness_center</span>
+          </span>
+          <span class="font-headline text-headline-sm text-light-on-surface">IRONPULSE FITNESS</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left: Plan & Member Details -->
+      <section class="lg:col-span-7 rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="border-b border-light-outline-variant pb-gutter-md">
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Complete Your Membership
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Select your plan, enter your details, and apply any active holiday promo code.</p>
+        </div>
+
+        <form id="join-form" class="flex flex-col gap-gutter-lg">
+          <!-- Plan Selector -->
+          <fieldset class="flex flex-col gap-gutter-sm">
+            <legend class="font-label text-label-md text-light-on-surface mb-gutter-xs">1. Choose Membership Plan</legend>
+            <div id="plan-options" class="grid grid-cols-1 gap-gutter-sm">
+              <label for="plan-monthly" class="plan-card flex items-center justify-between rounded border border-light-outline-variant p-gutter-md cursor-pointer hover:border-light-primary">
+                <div class="flex items-center gap-gutter-sm">
+                  <input id="plan-monthly" type="radio" name="plan" value="599" data-plan-id="monthly" data-name="1 Month Plan" class="text-light-primary focus:ring-light-primary">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md">1 Month Plan</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Flexible monthly pass</span>
+                  </div>
+                </div>
+                <span class="font-headline text-headline-sm tabular-nums">₹599</span>
+              </label>
+
+              <label for="plan-four" class="plan-card flex items-center justify-between rounded border-2 border-light-primary bg-light-surface-container-low p-gutter-md cursor-pointer">
+                <div class="flex items-center gap-gutter-sm">
+                  <input id="plan-four" type="radio" name="plan" value="1999" data-plan-id="four_month" data-name="4 Months Saver Plan" checked class="text-light-primary focus:ring-light-primary">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md">4 Months Saver Plan</span>
+                    <span class="font-body text-body-sm text-light-primary">Save ₹397 vs ₹2,396</span>
+                  </div>
+                </div>
+                <span class="font-headline text-headline-sm text-light-primary tabular-nums">₹1,999</span>
+              </label>
+
+              <label for="plan-annual" class="plan-card flex items-center justify-between rounded border border-light-outline-variant p-gutter-md cursor-pointer hover:border-light-primary">
+                <div class="flex items-center gap-gutter-sm">
+                  <input id="plan-annual" type="radio" name="plan" value="4999" data-plan-id="annual" data-name="12 Months Annual Plan" class="text-light-primary focus:ring-light-primary">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md">12 Months Annual Plan</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Save ₹2,189 + 30-day freeze</span>
+                  </div>
+                </div>
+                <span class="font-headline text-headline-sm tabular-nums">₹4,999</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Member Details -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="join-name" class="font-label text-label-md text-light-on-surface">Full Name</label>
+              <input id="join-name" name="name" type="text" autocomplete="name" required placeholder="e.g., Arjun Mehta" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="join-phone" class="font-label text-label-md text-light-on-surface">Phone / WhatsApp</label>
+              <input id="join-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+91 98xxx xxxxx" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <fieldset class="flex flex-col gap-gutter-sm">
+            <legend class="font-label text-label-md text-light-on-surface mb-gutter-xs">3. Payment Method</legend>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <label for="pay-upi" class="flex items-center gap-gutter-xs rounded border border-light-outline-variant p-gutter-sm cursor-pointer hover:border-light-primary">
+                <input id="pay-upi" type="radio" name="pay" value="UPI" checked class="text-light-primary">
+                <span class="font-body text-body-sm">UPI / GPay</span>
+              </label>
+              <label for="pay-card" class="flex items-center gap-gutter-xs rounded border border-light-outline-variant p-gutter-sm cursor-pointer hover:border-light-primary">
+                <input id="pay-card" type="radio" name="pay" value="Card" class="text-light-primary">
+                <span class="font-body text-body-sm">Debit / Credit</span>
+              </label>
+              <label for="pay-desk" class="flex items-center gap-gutter-xs rounded border border-light-outline-variant p-gutter-sm cursor-pointer hover:border-light-primary">
+                <input id="pay-desk" type="radio" name="pay" value="Desk" class="text-light-primary">
+                <span class="font-body text-body-sm">Pay at Desk</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button id="join-submit-btn" type="submit" class="w-full py-gutter-sm min-h-12 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            Confirm &amp; Activate Membership
+          </button>
+        </form>
+      </section>
+
+      <!-- Right: Order Summary + Holiday Promo Code -->
+      <aside class="lg:col-span-5 rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface border-b border-light-outline-variant pb-gutter-sm">Order Summary</h2>
+
+        <div class="flex items-center justify-between">
+          <span id="summary-plan-name" class="font-body text-body-md text-light-on-surface">4 Months Saver Plan</span>
+          <span id="summary-subtotal" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹1,999</span>
+        </div>
+
+        <div class="flex items-center justify-between text-success">
+          <span class="font-body text-body-md">Holiday Offer (<span id="applied-code">WINTERFIT</span>)</span>
+          <span id="summary-discount" class="font-mono text-mono-md tabular-nums">-₹150</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <div class="flex gap-gutter-xs">
+            <label for="promo-input" class="visually-hidden">Promo code</label>
+            <input id="promo-input" type="text" value="WINTERFIT" placeholder="Promo code" autocapitalize="characters" spellcheck="false" class="flex-1 rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-mono text-mono-md">
+            <button id="apply-promo-btn" type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline bg-light-surface-container-low font-label text-label-md hover:border-light-primary">Apply</button>
+          </div>
+          <span id="promo-feedback" role="status" aria-live="polite" class="font-body text-body-sm text-light-on-surface-variant"></span>
+        </div>
+
+        <div class="border-t border-light-outline-variant pt-gutter-md flex items-baseline justify-between">
+          <span class="font-title text-title-lg text-light-on-surface">Total Payable</span>
+          <span id="summary-total" class="font-headline text-headline-lg text-light-primary tabular-nums">₹1,849</span>
+        </div>
+
+        <div id="checkout-confirmed" role="status" aria-live="polite" class="hidden rounded bg-success-container text-on-success-container p-gutter-md font-body text-body-md"></div>
+
+        <div class="border-t border-light-outline-variant pt-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+          Includes Free Wi-Fi, Chilled RO Water, Locker access, and zero admission fee.
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      var selectedPlanId = 'four_month';
+      var selectedPrice = 1999;
+      var discount = 150;
+      var appliedCode = 'WINTERFIT';
+
+      function recalcTotal() {
+        var total = Math.max(0, selectedPrice - discount);
+        document.getElementById('summary-discount').textContent = '-₹' + discount.toLocaleString('en-IN');
+        document.getElementById('summary-total').textContent = window.IronPulse.formatINR(total);
+      }
+
+      function highlightSelectedPlanCard() {
+        document.querySelectorAll('.plan-card').forEach(function (card) {
+          var input = card.querySelector('input[type="radio"]');
+          if (input && input.checked) {
+            card.className = 'plan-card flex items-center justify-between rounded border-2 border-light-primary bg-light-surface-container-low p-gutter-md cursor-pointer';
+          } else {
+            card.className = 'plan-card flex items-center justify-between rounded border border-light-outline-variant p-gutter-md cursor-pointer hover:border-light-primary';
+          }
+        });
+      }
+
+      async function applyPromo() {
+        var code = (document.getElementById('promo-input').value || '').trim().toUpperCase();
+        var feedback = document.getElementById('promo-feedback');
+        if (!code) {
+          discount = 0;
+          appliedCode = '';
+          document.getElementById('applied-code').textContent = 'None';
+          feedback.textContent = '';
+          recalcTotal();
+          return;
+        }
+        try {
+          var result = await window.IronPulse.api.validatePromo(code, selectedPlanId);
+          if (result.valid) {
+            discount = result.discount;
+            appliedCode = result.code;
+            document.getElementById('applied-code').textContent = result.code;
+            feedback.className = 'font-body text-body-sm text-success';
+            feedback.textContent = result.reason;
+          } else {
+            discount = 0;
+            appliedCode = '';
+            document.getElementById('applied-code').textContent = 'None';
+            feedback.className = 'font-body text-body-sm text-light-error';
+            feedback.textContent = result.reason;
+          }
+        } catch (err) {
+          discount = 0;
+          appliedCode = '';
+          document.getElementById('applied-code').textContent = 'None';
+        }
+        recalcTotal();
+      }
+
+      function onPlanChange(radio) {
+        selectedPrice = parseInt(radio.value, 10);
+        selectedPlanId = radio.getAttribute('data-plan-id');
+        document.getElementById('summary-plan-name').textContent = radio.getAttribute('data-name');
+        document.getElementById('summary-subtotal').textContent = window.IronPulse.formatINR(selectedPrice);
+        highlightSelectedPlanCard();
+        applyPromo();
+      }
+
+      document.querySelectorAll('input[name="plan"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          onPlanChange(radio);
+        });
+      });
+
+      document.getElementById('apply-promo-btn').addEventListener('click', applyPromo);
+
+      document.getElementById('join-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var submitBtn = document.getElementById('join-submit-btn');
+        var name = document.getElementById('join-name').value;
+        var phone = document.getElementById('join-phone').value;
+        var payEl = document.querySelector('input[name="pay"]:checked');
+        var payMethod = payEl ? payEl.value : 'UPI';
+        var box = document.getElementById('checkout-confirmed');
+
+        submitBtn.disabled = true;
+        try {
+          var res = await window.IronPulse.api.addMember({
+            name: name,
+            phone: phone,
+            planId: selectedPlanId,
+            paymentMethod: payMethod,
+            promoCode: appliedCode
+          });
+          box.textContent =
+            'Welcome to IronPulse, ' + res.member.name + '! Membership confirmed for ' +
+            window.IronPulse.formatINR(res.finalAmount) + ' (' + res.member.plan + ', valid until ' + res.member.expiry + ').';
+          box.classList.remove('hidden');
+          e.target.reset();
+          highlightSelectedPlanCard();
+        } catch (err) {
+          box.textContent = err.message || 'Could not activate membership.';
+          box.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      // Initialize from query param (?plan=monthly|four_month|annual) and live active offer
+      (async function init() {
+        var params = new URLSearchParams(window.location.search);
+        var requestedPlan = params.get('plan');
+        if (requestedPlan) {
+          var match = document.querySelector('input[name="plan"][data-plan-id="' + requestedPlan + '"]');
+          if (match) {
+            match.checked = true;
+            selectedPrice = parseInt(match.value, 10);
+            selectedPlanId = requestedPlan;
+            document.getElementById('summary-plan-name').textContent = match.getAttribute('data-name');
+            document.getElementById('summary-subtotal').textContent = window.IronPulse.formatINR(selectedPrice);
+            highlightSelectedPlanCard();
+          }
+        }
+        try {
+          var state = await window.IronPulse.api.getState();
+          var offer = state && state.summary && state.summary.primaryOffer;
+          if (offer) {
+            document.getElementById('promo-input').value = offer.code;
+          } else {
+            document.getElementById('promo-input').value = '';
+          }
+        } catch (err) {}
+        await applyPromo();
+      })();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "ironpulse-gym-management",
+  "version": "1.0.0",
+  "description": "IronPulse Fitness — Gym Management Web System (Public Website & Owner Admin Dashboard)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:css": "npx tailwindcss -i ./src/input.css -o ./public/css/styles.css --minify",
+    "watch:css": "npx tailwindcss -i ./src/input.css -o ./public/css/styles.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.9",
+    "tailwindcss": "^3.4.17"
+  }
+}

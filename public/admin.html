@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IronPulse Fitness — Gym Owner Admin Panel</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fitness_center</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">IRONPULSE</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Owner Admin</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto" aria-label="Admin">
+          <a href="admin.html" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span> Overview</span>
+          </a>
+          <a href="admin-fee-dues.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-lg whitespace-nowrap">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span> Fee Dues</span>
+            <span id="sidebar-due-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-sm bg-light-error text-light-on-error font-label text-label-md tabular-nums">7</span>
+          </a>
+          <a href="admin-analytics.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_up</span> Analytics
+          </a>
+          <a href="admin-offers.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_offer</span> Holiday Offers
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Shift Status</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Morning Shift · 34 checked in</span>
+          </div>
+        </div>
+        <a href="index.html" class="inline-flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary font-label text-label-md">
+          <span>View Public Website</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-7xl">
+
+      <!-- Top Header -->
+      <header id="overview" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Gym Owner Command Center
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+            Friday, Dec 11, 2026 · Track member growth, overdue fees, and holiday offers
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-member-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Member / Trial</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Cards Row -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch" aria-label="Key Metrics">
+        <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Members</span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">groups</span>
+          </div>
+          <span id="kpi-total-members" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">248</span>
+          <span id="kpi-members-breakdown" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">196 Active · 38 Expired · 14 Trials</span>
+        </article>
+
+        <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">New Joins (Week / Month)</span>
+            <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">trending_up</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span id="kpi-weekly-joins" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">+18</span>
+            <span id="kpi-monthly-joins" class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">/ +54 this month</span>
+          </div>
+          <span id="kpi-growth-pct" class="font-label text-label-md text-success tabular-nums" data-design-text-token="label-md">+14.2% vs last month</span>
+        </article>
+
+        <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Monthly Revenue</span>
+            <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">payments</span>
+          </div>
+          <span id="kpi-monthly-revenue" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">₹1,18,450</span>
+          <span id="kpi-pending-dues" class="font-body text-body-sm text-light-error tabular-nums" data-design-text-token="body-sm">₹11,393 pending dues</span>
+        </article>
+
+        <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Trial-to-Paid Conversion</span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">check_circle</span>
+          </div>
+          <span id="kpi-conversion-pct" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">68%</span>
+          <span id="kpi-conversion-sub" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">19 of 28 free trials upgraded</span>
+        </article>
+      </section>
+
+      <!-- Analytics + Holiday Offer Creator Split -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Weekly/Monthly Joins & Plan Distribution Analytics (7 cols) -->
+        <article id="analytics" class="lg:col-span-7 rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Weekly &amp; Monthly New Member Growth</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">New admissions across the last 6 weeks</p>
+            </div>
+            <span id="weekly-avg-badge" class="font-mono text-mono-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface tabular-nums" data-design-text-token="mono-md">Avg 13.5 / wk</span>
+          </div>
+
+          <!-- Bar Chart -->
+          <div id="weekly-chart" class="grid grid-cols-6 gap-gutter-md items-end h-44 pt-gutter-md">
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">9</span>
+              <div class="w-full rounded-sm bg-light-surface-container-high h-[45%]"></div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Wk 1</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">12</span>
+              <div class="w-full rounded-sm bg-light-surface-container-high h-[60%]"></div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Wk 2</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">11</span>
+              <div class="w-full rounded-sm bg-light-surface-container-high h-[55%]"></div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Wk 3</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">15</span>
+              <div class="w-full rounded-sm bg-light-secondary h-[75%]"></div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Wk 4</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">16</span>
+              <div class="w-full rounded-sm bg-light-secondary h-[80%]"></div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Wk 5</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">18</span>
+              <div class="w-full rounded-sm bg-light-primary h-[92%]"></div>
+              <span class="font-label text-label-md text-light-primary">This Wk</span>
+            </div>
+          </div>
+
+          <!-- Plan Breakdown -->
+          <div id="plan-breakdown" class="border-t border-light-outline-variant pt-gutter-md grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-sm text-light-on-surface-variant">4-Month ₹1,999</span>
+              <span class="font-title text-title-lg text-light-primary tabular-nums">44% (109)</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-sm text-light-on-surface-variant">1-Month ₹599</span>
+              <span class="font-title text-title-lg text-light-on-surface tabular-nums">32% (79)</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Annual ₹4,999</span>
+              <span class="font-title text-title-lg text-light-secondary tabular-nums">18% (46)</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-sm text-light-on-surface-variant">3-Day Trial</span>
+              <span class="font-title text-title-lg text-light-on-surface tabular-nums">6% (14)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Holiday Offer Creator (5 cols) -->
+        <article id="offers" class="lg:col-span-5 rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Holiday Offer Creator</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Publish festival discounts to the public plans page</p>
+            </div>
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">local_offer</span>
+          </div>
+
+          <form id="quick-offer-form" class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="offer-title" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Holiday / Offer Title</label>
+              <input id="offer-title" type="text" required placeholder="e.g., New Year Fitness Bash" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="offer-discount" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Discount</label>
+                <input id="offer-discount" type="text" required placeholder="e.g., ₹200 OFF" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="offer-plan" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Applies To</label>
+                <select id="offer-plan" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option>4 Months &amp; Annual</option>
+                  <option>All Paid Plans</option>
+                  <option>1 Month Plan</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="offer-end" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Valid Until</label>
+                <input id="offer-end" type="date" value="2026-12-31" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="offer-code" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Promo Code</label>
+                <input id="offer-code" type="text" placeholder="NEWYEAR26" autocapitalize="characters" spellcheck="false" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </div>
+
+            <button type="submit" class="mt-gutter-xs w-full py-gutter-sm min-h-[40px] rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              Publish Holiday Offer
+            </button>
+          </form>
+
+          <!-- Active Offers List -->
+          <div id="active-offers-list" class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant"></div>
+        </article>
+      </section>
+
+      <!-- Fee Due & Member Roster Table -->
+      <section id="fee-dues" class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="members-table-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Fee Due &amp; Member Management</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Exact months and days overdue for each member with one-click payment logging</p>
+          </div>
+
+          <search class="flex flex-wrap items-center gap-gutter-sm">
+            <label for="member-search" class="visually-hidden">Search member by name or phone</label>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none">search</span>
+              <input id="member-search" type="search" placeholder="Search name or phone..." class="rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </search>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm" role="tablist" aria-label="Member Status Filters">
+          <button type="button" role="tab" aria-selected="true" data-filter="due" class="member-tab px-gutter-md py-gutter-xs rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md">Fee Due (7)</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="all" class="member-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">All Members (10)</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="trial" class="member-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">3-Day Trial (1)</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="active" class="member-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Active (2)</button>
+        </div>
+
+        <!-- Table -->
+        <div tabindex="0" role="region" aria-labelledby="members-table-heading" data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded border border-light-outline-variant">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Member</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Plan</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Expiry Date</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Fee Due Since</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Status</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="members-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add Member / Trial Native Dialog -->
+  <dialog id="member-modal" closedby="any" aria-labelledby="member-modal-title" class="w-full max-w-md rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg text-light-on-surface">
+    <div class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+        <h1 id="member-modal-title" class="font-headline text-headline-md text-light-on-surface">Add Member or Free Trial</h1>
+        <button id="close-member-modal-btn" type="button" aria-label="Close modal" class="w-8 h-8 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="add-member-form" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-member-name" class="font-label text-label-md text-light-on-surface">Full Name</label>
+          <input id="new-member-name" type="text" required autofocus placeholder="e.g., Priya Nair" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-member-phone" class="font-label text-label-md text-light-on-surface">Phone Number</label>
+          <input id="new-member-phone" type="tel" required placeholder="+91 98xxx xxxxx" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-member-plan" class="font-label text-label-md text-light-on-surface">Plan</label>
+          <select id="new-member-plan" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md">
+            <option value="trial">3-Day Free Trial (₹0)</option>
+            <option value="monthly">1 Month (₹599)</option>
+            <option value="four_month">4 Months Saver (₹1,999)</option>
+            <option value="annual">12 Months Annual (₹4,999)</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          Save Member
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="admin-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 rounded bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm font-body text-body-md"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      var appState = null;
+      var currentFilter = 'due';
+      var modal = document.getElementById('member-modal');
+
+      window.IronPulse.setupDialogLightDismiss(modal);
+
+      document.getElementById('open-member-modal-btn').addEventListener('click', function () {
+        modal.showModal();
+      });
+      document.getElementById('close-member-modal-btn').addEventListener('click', function () {
+        modal.close();
+      });
+
+      function renderSummaryAndCharts() {
+        if (!appState) return;
+        var s = appState.summary;
+        document.getElementById('sidebar-due-count').textContent = s.dueCount;
+        document.getElementById('kpi-total-members').textContent = s.totalMembers;
+        document.getElementById('kpi-members-breakdown').textContent =
+          s.activeCount + ' Active · ' + s.expiredCount + ' Expired · ' + s.trialsCount + ' Trials';
+        document.getElementById('kpi-weekly-joins').textContent = '+' + s.weeklyJoins;
+        document.getElementById('kpi-monthly-joins').textContent = '/ +' + s.monthlyJoins + ' this month';
+        document.getElementById('kpi-growth-pct').textContent = s.monthlyGrowthPct + ' vs last month';
+        document.getElementById('kpi-monthly-revenue').textContent = window.IronPulse.formatINR(s.monthlyRevenue);
+        document.getElementById('kpi-pending-dues').textContent = window.IronPulse.formatINR(s.pendingDueAmount) + ' pending dues';
+        document.getElementById('kpi-conversion-pct').textContent = s.conversionRate + '%';
+        document.getElementById('kpi-conversion-sub').textContent =
+          s.trialsConverted + ' of ' + s.trialsTotalSample + ' free trials upgraded';
+
+        // Weekly chart
+        var trend = appState.analytics.weeklyTrend || [];
+        var maxCount = Math.max.apply(null, trend.map(function (t) { return t.count; }).concat([1]));
+        var avg = trend.length ? (trend.reduce(function (a, b) { return a + b.count; }, 0) / trend.length).toFixed(1) : '0';
+        document.getElementById('weekly-avg-badge').textContent = 'Avg ' + avg + ' / wk';
+
+        var chartEl = document.getElementById('weekly-chart');
+        chartEl.innerHTML = trend.map(function (t, idx) {
+          var pct = Math.max(15, Math.round((t.count / Math.max(maxCount, 19.5)) * 100));
+          var isLast = idx === trend.length - 1;
+          var barColor = isLast ? 'bg-light-primary' : (idx >= trend.length - 3 ? 'bg-light-secondary' : 'bg-light-surface-container-high');
+          var numColor = isLast ? 'text-light-primary' : 'text-light-on-surface-variant';
+          var lblClass = isLast ? 'font-label text-label-md text-light-primary' : 'font-body text-body-sm text-light-on-surface-variant';
+          return (
+            '<div class="flex flex-col items-center gap-gutter-xs h-full justify-end">' +
+              '<span class="font-mono text-mono-md ' + numColor + ' tabular-nums">' + t.count + '</span>' +
+              '<div class="w-full rounded-sm ' + barColor + '" style="height:' + pct + '%"></div>' +
+              '<span class="' + lblClass + '">' + window.IronPulse.escapeHtml(t.label) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        // Plan breakdown
+        var pc = appState.analytics.planCounts;
+        var totalPlan = Math.max(1, (pc.four_month || 0) + (pc.monthly || 0) + (pc.annual || 0) + (pc.trial || 0));
+        var items = [
+          { label: '4-Month ₹1,999', count: pc.four_month || 0, cls: 'text-light-primary' },
+          { label: '1-Month ₹599', count: pc.monthly || 0, cls: 'text-light-on-surface' },
+          { label: 'Annual ₹4,999', count: pc.annual || 0, cls: 'text-light-secondary' },
+          { label: '3-Day Trial', count: pc.trial || 0, cls: 'text-light-on-surface' }
+        ];
+        document.getElementById('plan-breakdown').innerHTML = items.map(function (item) {
+          var pct = Math.round((item.count / totalPlan) * 100);
+          return (
+            '<div class="flex flex-col gap-gutter-xs">' +
+              '<span class="font-body text-body-sm text-light-on-surface-variant">' + item.label + '</span>' +
+              '<span class="font-title text-title-lg ' + item.cls + ' tabular-nums">' + pct + '% (' + item.count + ')</span>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderActiveOffers() {
+        if (!appState) return;
+        var list = document.getElementById('active-offers-list');
+        var active = (appState.offers || []).filter(function (o) { return o.active; });
+        if (!active.length) {
+          list.innerHTML = '<div class="rounded border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant">No live holiday offers right now.</div>';
+          return;
+        }
+        list.innerHTML = active.slice(0, 3).map(function (o) {
+          return (
+            '<div class="rounded bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">' +
+              '<div class="flex flex-col">' +
+                '<span class="font-label text-label-md" data-design-text-token="label-md">' + window.IronPulse.escapeHtml(o.title) + ' · ' + window.IronPulse.escapeHtml(o.discount) + '</span>' +
+                '<span class="font-body text-body-sm" data-design-text-token="body-sm">' + window.IronPulse.escapeHtml(o.plan) + ' · ' + window.IronPulse.escapeHtml(o.dates) + '</span>' +
+              '</div>' +
+              '<span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-success">Live</span>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderMembers() {
+        if (!appState) return;
+        var members = appState.members || [];
+        var q = (document.getElementById('member-search').value || '').toLowerCase();
+        var tbody = document.getElementById('members-tbody');
+
+        var dueCount = members.filter(function (m) { return m.status === 'due'; }).length;
+        var trialCount = members.filter(function (m) { return m.status === 'trial'; }).length;
+        var activeCount = members.filter(function (m) { return m.status === 'active'; }).length;
+
+        document.querySelector('[data-filter="due"]').textContent = 'Fee Due (' + dueCount + ')';
+        document.querySelector('[data-filter="all"]').textContent = 'All Members (' + members.length + ')';
+        document.querySelector('[data-filter="trial"]').textContent = '3-Day Trial (' + trialCount + ')';
+        document.querySelector('[data-filter="active"]').textContent = 'Active (' + activeCount + ')';
+
+        var filtered = members.filter(function (m) {
+          var matchesFilter = currentFilter === 'all' || m.status === currentFilter;
+          var matchesQuery = m.name.toLowerCase().includes(q) || m.phone.toLowerCase().includes(q) || (m.planDisplay || '').toLowerCase().includes(q);
+          return matchesFilter && matchesQuery;
+        });
+
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="px-gutter-md py-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">No matching members found.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(function (m) {
+          var badgeClass = m.status === 'due'
+            ? 'bg-light-error-container text-light-on-error-container'
+            : (m.status === 'trial' ? 'bg-warning-container text-on-warning-container' : 'bg-success-container text-on-success-container');
+          var badgeText = m.status === 'due' ? 'Fee Due' : (m.status === 'trial' ? '3-Day Trial' : 'Active');
+          var overdueColor = m.status === 'due' ? 'text-light-error' : 'text-light-on-surface-variant';
+          var esc = window.IronPulse.escapeHtml;
+
+          var actionHtml = '<span class="font-body text-body-sm text-light-on-surface-variant">Up to date</span>';
+          if (m.status === 'due') {
+            actionHtml =
+              '<div class="inline-flex items-center gap-gutter-xs">' +
+                '<button type="button" data-action="pay" data-id="' + esc(m.id) + '" class="px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Mark Paid</button>' +
+                '<button type="button" data-action="remind" data-id="' + esc(m.id) + '" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:border-light-primary">Remind</button>' +
+              '</div>';
+          } else if (m.status === 'trial') {
+            actionHtml =
+              '<a href="join-membership.html?plan=four_month" class="inline-flex px-gutter-sm py-gutter-xs rounded border border-light-secondary text-light-secondary font-label text-label-md hover:bg-light-secondary-container">Upgrade</a>';
+          }
+
+          return (
+            '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+              '<td class="px-gutter-md py-gutter-md"><div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">' + esc(m.name) + '</span><span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">' + esc(m.phone) + '</span></div></td>' +
+              '<td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface">' + esc(m.planDisplay || m.plan) + '</td>' +
+              '<td class="px-gutter-md py-gutter-md font-mono text-mono-md text-light-on-surface-variant tabular-nums">' + esc(m.expiry) + '</td>' +
+              '<td class="px-gutter-md py-gutter-md font-mono text-mono-md ' + overdueColor + ' tabular-nums">' + esc(m.overdue) + '</td>' +
+              '<td class="px-gutter-md py-gutter-md"><span class="inline-flex px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md ' + badgeClass + '">' + badgeText + '</span></td>' +
+              '<td class="px-gutter-md py-gutter-md text-right">' + actionHtml + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function renderAll() {
+        renderSummaryAndCharts();
+        renderActiveOffers();
+        renderMembers();
+      }
+
+      // Filter tabs
+      document.querySelectorAll('.member-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.member-tab').forEach(function (el) {
+            el.setAttribute('aria-selected', 'false');
+            el.className = 'member-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md';
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'member-tab px-gutter-md py-gutter-xs rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md';
+          renderMembers();
+        });
+      });
+
+      document.getElementById('member-search').addEventListener('input', renderMembers);
+
+      // Table row actions (Mark Paid / Remind)
+      document.getElementById('members-tbody').addEventListener('click', async function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+        var id = btn.getAttribute('data-id');
+        btn.disabled = true;
+        try {
+          if (action === 'pay') {
+            var res = await window.IronPulse.api.markPaid(id);
+            appState = res.state;
+            renderAll();
+            window.IronPulse.showToast('admin-toast', 'Marked ' + res.member.name + ' as paid (' + window.IronPulse.formatINR(res.paidAmount) + ')');
+          } else if (action === 'remind') {
+            var rRes = await window.IronPulse.api.sendReminder(id);
+            appState = rRes.state;
+            window.IronPulse.showToast('admin-toast', 'WhatsApp fee reminder queued for ' + rRes.member.name);
+          }
+        } catch (err) {
+          window.IronPulse.showToast('admin-toast', err.message || 'Action failed');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Quick Holiday Offer Creator
+      document.getElementById('quick-offer-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var title = document.getElementById('offer-title').value;
+        var discount = document.getElementById('offer-discount').value;
+        var plan = document.getElementById('offer-plan').value;
+        var endDate = document.getElementById('offer-end').value;
+        var code = document.getElementById('offer-code').value;
+
+        try {
+          var res = await window.IronPulse.api.createOffer({
+            title: title,
+            discount: discount,
+            plan: plan,
+            endDate: endDate,
+            code: code
+          });
+          appState = res.state;
+          renderAll();
+          window.IronPulse.showToast('admin-toast', 'Holiday offer "' + res.offer.title + '" (' + res.offer.code + ') published!');
+          e.target.reset();
+          document.getElementById('offer-end').value = '2026-12-31';
+        } catch (err) {
+          window.IronPulse.showToast('admin-toast', err.message || 'Could not publish offer');
+        }
+      });
+
+      // Add Member / Trial Modal
+      document.getElementById('add-member-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var name = document.getElementById('new-member-name').value;
+        var phone = document.getElementById('new-member-phone').value;
+        var planId = document.getElementById('new-member-plan').value;
+        try {
+          var res = await window.IronPulse.api.addMember({
+            name: name,
+            phone: phone,
+            planId: planId
+          });
+          appState = res.state;
+          modal.close();
+          renderAll();
+          window.IronPulse.showToast('admin-toast', 'Added ' + res.member.name + ' (' + res.member.planDisplay + ')');
+          e.target.reset();
+        } catch (err) {
+          window.IronPulse.showToast('admin-toast', err.message || 'Could not save member');
+        }
+      });
+
+      // Initial Load
+      window.IronPulse.api.getState().then(function (state) {
+        appState = state;
+        renderAll();
+      }).catch(function () {
+        window.IronPulse.showToast('admin-toast', 'Failed to load gym state.');
+      });
+    })();
+  </script>
+</body>
+</html>

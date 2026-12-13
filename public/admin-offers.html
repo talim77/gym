@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IronPulse Fitness — Holiday Offers</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Left Sidebar Navigation (Exact Shell Parity) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fitness_center</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">IRONPULSE</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Owner Admin</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto" aria-label="Admin">
+          <a href="admin.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-lg whitespace-nowrap">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span> Overview</span>
+          </a>
+          <a href="admin-fee-dues.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-lg whitespace-nowrap">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span> Fee Dues</span>
+            <span id="sidebar-due-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-sm bg-light-error text-light-on-error font-label text-label-md tabular-nums">7</span>
+          </a>
+          <a href="admin-analytics.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_up</span> Analytics
+          </a>
+          <a href="admin-offers.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_offer</span> Holiday Offers
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Shift Status</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Morning Shift · 34 checked in</span>
+          </div>
+        </div>
+        <a href="index.html" class="inline-flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary font-label text-label-md">
+          <span>View Public Website</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl pb-24 flex flex-col gap-gutter-xl max-w-7xl">
+
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Holiday &amp; Festival Offer Creator
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Create seasonal discounts for Diwali, Holi, New Year, or Independence Day — published straight to the Plans page
+          </p>
+        </div>
+      </header>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Create Offer Form -->
+        <article class="lg:col-span-5 rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface border-b border-light-outline-variant pb-gutter-sm">Create New Holiday Offer</h2>
+          <form id="campaign-form" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="camp-title" class="font-label text-label-md text-light-on-surface">Holiday / Campaign Title</label>
+              <input id="camp-title" type="text" required placeholder="e.g., Holi Fitness Special" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md">
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="camp-discount" class="font-label text-label-md text-light-on-surface">Discount</label>
+                <input id="camp-discount" type="text" required placeholder="e.g., ₹250 OFF" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="camp-code" class="font-label text-label-md text-light-on-surface">Promo Code</label>
+                <input id="camp-code" type="text" required placeholder="HOLI250" autocapitalize="characters" spellcheck="false" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md">
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="camp-plan" class="font-label text-label-md text-light-on-surface">Target Plan</label>
+              <select id="camp-plan" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md">
+                <option>4 Months Saver &amp; Annual</option>
+                <option>All Paid Plans</option>
+                <option>1 Month Plan (₹599)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="camp-start" class="font-label text-label-md text-light-on-surface">Start Date</label>
+                <input id="camp-start" type="date" value="2026-12-11" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="camp-end" class="font-label text-label-md text-light-on-surface">End Date</label>
+                <input id="camp-end" type="date" value="2026-12-31" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md">
+              </div>
+            </div>
+            <button type="submit" class="w-full py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              Publish Offer Live
+            </button>
+          </form>
+        </article>
+
+        <!-- Offers List & Public Preview -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <article class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface border-b border-light-outline-variant pb-gutter-sm">Public Plans Banner Preview</h2>
+            <div id="offer-preview" class="rounded border border-light-secondary bg-light-secondary-container text-light-on-secondary-container p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_offer</span>
+                <span class="font-title text-title-md">Winter / New Year Special: Extra ₹150 OFF on 4 Months &amp; Annual</span>
+              </div>
+              <span class="font-mono text-mono-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface">CODE: WINTERFIT</span>
+            </div>
+          </article>
+
+          <article class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface border-b border-light-outline-variant pb-gutter-sm">All Holiday Campaigns</h2>
+            <div id="campaigns-list" class="flex flex-col gap-gutter-sm"></div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="offer-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 rounded bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm font-body text-body-md"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      var appState = null;
+
+      function renderOffersView() {
+        if (!appState) return;
+        document.getElementById('sidebar-due-count').textContent = appState.summary.dueCount;
+
+        var esc = window.IronPulse.escapeHtml;
+        var primary = appState.summary.primaryOffer;
+        var previewEl = document.getElementById('offer-preview');
+        if (primary) {
+          previewEl.className = 'rounded border border-light-secondary bg-light-secondary-container text-light-on-secondary-container p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm';
+          previewEl.innerHTML =
+            '<div class="flex items-center gap-gutter-sm">' +
+              '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_offer</span>' +
+              '<span class="font-title text-title-md">' + esc(primary.title) + ': ' + esc(primary.discount) + ' on ' + esc(primary.plan) + '</span>' +
+            '</div>' +
+            '<span class="font-mono text-mono-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface">CODE: ' + esc(primary.code) + '</span>';
+        } else {
+          previewEl.className = 'rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant p-gutter-md font-body text-body-md';
+          previewEl.textContent = 'No active holiday banner on the public website. Toggle a campaign below or create a new offer.';
+        }
+
+        var container = document.getElementById('campaigns-list');
+        container.innerHTML = (appState.offers || []).map(function (c) {
+          return (
+            '<div class="rounded border border-light-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<div class="flex items-center gap-gutter-sm">' +
+                  '<span class="font-title text-title-md text-light-on-surface">' + esc(c.title) + '</span>' +
+                  '<span class="font-mono text-mono-md px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface">' + esc(c.code) + '</span>' +
+                '</div>' +
+                '<span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">' + esc(c.discount) + ' · ' + esc(c.plan) + ' · ' + esc(c.dates) + ' · ' + c.redemptions + ' used</span>' +
+              '</div>' +
+              '<button type="button" data-toggle-id="' + esc(c.id) + '" aria-pressed="' + (c.active ? 'true' : 'false') + '" class="shrink-0 px-gutter-md py-gutter-xs rounded font-label text-label-md ' + (c.active ? 'bg-success-container text-on-success-container' : 'border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant') + '">' + (c.active ? 'Live' : 'Paused') + '</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('campaigns-list').addEventListener('click', async function (e) {
+        var btn = e.target.closest('button[data-toggle-id]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-toggle-id');
+        btn.disabled = true;
+        try {
+          var res = await window.IronPulse.api.toggleOffer(id);
+          appState = res.state;
+          renderOffersView();
+          window.IronPulse.showToast('offer-toast', '"' + res.offer.title + '" is now ' + (res.offer.active ? 'Live' : 'Paused'));
+        } catch (err) {
+          window.IronPulse.showToast('offer-toast', err.message || 'Could not toggle campaign');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('campaign-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var title = document.getElementById('camp-title').value;
+        var discount = document.getElementById('camp-discount').value;
+        var code = document.getElementById('camp-code').value.toUpperCase();
+        var plan = document.getElementById('camp-plan').value;
+        var startDate = document.getElementById('camp-start').value;
+        var endDate = document.getElementById('camp-end').value;
+
+        try {
+          var res = await window.IronPulse.api.createOffer({
+            title: title,
+            discount: discount,
+            code: code,
+            plan: plan,
+            startDate: startDate,
+            endDate: endDate
+          });
+          appState = res.state;
+          renderOffersView();
+          window.IronPulse.showToast('offer-toast', 'Published "' + res.offer.title + '" (' + res.offer.code + ') live!');
+          e.target.reset();
+          document.getElementById('camp-start').value = '2026-12-11';
+          document.getElementById('camp-end').value = '2026-12-31';
+        } catch (err) {
+          window.IronPulse.showToast('offer-toast', err.message || 'Could not publish offer');
+        }
+      });
+
+      window.IronPulse.api.getState().then(function (state) {
+        appState = state;
+        renderOffersView();
+      });
+    })();
+  </script>
+</body>
+</html>

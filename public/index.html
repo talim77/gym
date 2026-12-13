@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IronPulse Fitness — Strength, Conditioning &amp; Memberships</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fitness_center</span>
+          </span>
+          <span class="font-headline text-headline-sm tracking-tight text-light-on-surface" data-design-text-token="headline-sm">IRONPULSE FITNESS</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Primary">
+          <a href="#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Timings &amp; About</a>
+          <a href="#facilities" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Facilities</a>
+          <a href="#gallery" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Gallery</a>
+          <a href="#plans" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Plans</a>
+          <a href="#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="header-trial-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-plan-id="trial" data-plan-label="3-Day Free Trial (₹0)" class="js-open-booking inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Book 3-Day Free Trial</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant">
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Gym Open Now" class="inline-block w-2.5 h-2.5 rounded-full bg-success"></span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">Open Daily · 5:30 AM – 10:00 PM</span>
+            </div>
+
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Train Hard. Pay Honest. No Hidden Charges.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Sector 14's neighborhood strength and conditioning club. Olympic racks, dedicated cardio deck, chilled RO drinking water, and free high-speed Wi-Fi included in every plan — starting with a 3-day free trial.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-plan-id="trial" data-plan-label="3-Day Free Trial (₹0)" class="js-open-booking inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-12 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Start 3-Day Free Trial</span>
+              </button>
+
+              <a href="#plans" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-12 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">View 4 Plans (From ₹599)</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">₹599</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Monthly Plan</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">₹1,999</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">4-Month Saver</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">6,500 sq ft</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">AC Workout Floor</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm">
+              <img src="assets/img_1.jpg" alt="IronPulse Fitness main strength and conditioning floor with sunlit windows and squat racks" class="w-full h-[380px] lg:h-[440px] object-cover rounded-sm">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About & Gym Run Time (Daily & Weekly) -->
+      <section id="about" class="py-section border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              About IronPulse &amp; Daily Run Time
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Built for students, working professionals, and serious lifters. Our floor is supervised by certified trainers during both morning and evening shifts so beginners always have form guidance.
+            </p>
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Zero Admission or Hidden Fees</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pay only the plan price shown below. Pause or upgrade anytime.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">schedule</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Daily Shift Timings</h3>
+                </div>
+                <span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface" data-design-text-token="label-md">Mon – Sat</span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Morning Shift</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">5:30 AM – 10:30 AM</span>
+                </div>
+                <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Afternoon Open</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">12:00 PM – 3:30 PM</span>
+                </div>
+                <div class="flex items-center justify-between py-gutter-xs">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Evening Shift</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">4:00 PM – 10:00 PM</span>
+                </div>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[22px] text-light-secondary" aria-hidden="true">calendar_month</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Weekly Schedule</h3>
+                </div>
+                <span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container" data-design-text-token="label-md">7 Days</span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Mon – Sat</span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Full Strength &amp; Cardio</span>
+                </div>
+                <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ladies Batch</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">10:30 AM – 12:00 PM</span>
+                </div>
+                <div class="flex items-center justify-between py-gutter-xs">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Sunday Open</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">7:00 AM – 11:00 AM</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services & Facilities (Suvidhaye) -->
+      <section id="facilities" class="py-section border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Services &amp; Facilities (Suvidhaye)
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+                Every membership includes full floor access plus daily comfort essentials — no extra add-on fees.
+              </p>
+            </div>
+            <span class="font-label text-label-md px-gutter-md py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container self-start" data-design-text-token="label-md">
+              Included in All 4 Plans
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">wifi</span>
+                </span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Free High-Speed Wi-Fi</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Complimentary dual-band Wi-Fi across the entire workout floor so you can stream playlists and log sets effortlessly.
+              </p>
+            </article>
+
+            <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">water_drop</span>
+                </span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Chilled RO Drinking Water</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                24/7 purified RO cold &amp; normal drinking water dispensers near both the strength and cardio zones.
+              </p>
+            </article>
+
+            <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fitness_center</span>
+                </span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Strength &amp; Olympic Zone</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                4 squat racks, calibrated plates, dumbbells up to 50 kg, cable crossovers, and dedicated deadlift platforms.
+              </p>
+            </article>
+
+            <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">directions_run</span>
+                </span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cardio &amp; Conditioning</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Commercial treadmills, spin bikes, rowing machines, battle ropes, and turf sled track for fat-loss workouts.
+              </p>
+            </article>
+
+            <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sports</span>
+                </span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">General Trainer Guidance</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Certified floor coaches available in morning and evening shifts for exercise form checks and beginner charts.
+              </p>
+            </article>
+
+            <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">lock</span>
+                </span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Lockers, Showers &amp; Parking</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Clean changing rooms with showers, personal day-lockers, full air conditioning, and free two-wheeler parking.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Photo Gallery -->
+      <section id="gallery" class="py-section border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Inside IronPulse Gallery
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+                Take a look at our equipment, cardio bay, and hydration lounge before you visit.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Gallery Categories">
+              <button type="button" role="tab" aria-selected="true" data-category="all" class="gallery-tab px-gutter-md py-gutter-xs rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md">All</button>
+              <button type="button" role="tab" aria-selected="false" data-category="strength" class="gallery-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-md">Strength</button>
+              <button type="button" role="tab" aria-selected="false" data-category="cardio" class="gallery-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-md">Cardio</button>
+              <button type="button" role="tab" aria-selected="false" data-category="facilities" class="gallery-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-md">RO &amp; Lounge</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <figure data-category="strength" class="gallery-item h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm flex flex-col gap-gutter-sm">
+              <img src="assets/img_2.jpg" alt="Olympic barbells and squat racks" class="w-full h-52 object-cover rounded-sm">
+              <figcaption class="px-gutter-xs pb-gutter-xs">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Olympic Squat Racks</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Calibrated plates &amp; lifting platforms</p>
+              </figcaption>
+            </figure>
+
+            <figure data-category="cardio" class="gallery-item h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm flex flex-col gap-gutter-sm">
+              <img src="assets/img_3.jpg" alt="Sunlit cardio zone with treadmills and bikes" class="w-full h-52 object-cover rounded-sm">
+              <figcaption class="px-gutter-xs pb-gutter-xs">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sunlit Cardio Deck</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Treadmills, rowers &amp; spin cycles</p>
+              </figcaption>
+            </figure>
+
+            <figure data-category="strength" class="gallery-item h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm flex flex-col gap-gutter-sm">
+              <img src="assets/img_4.jpg" alt="Dumbbell rack and conditioning turf" class="w-full h-52 object-cover rounded-sm">
+              <figcaption class="px-gutter-xs pb-gutter-xs">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Free Weights &amp; Turf</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dumbbells 2.5 kg to 50 kg</p>
+              </figcaption>
+            </figure>
+
+            <figure data-category="facilities" class="gallery-item h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm flex flex-col gap-gutter-sm">
+              <img src="assets/img_5.jpg" alt="RO drinking water station and member lounge" class="w-full h-52 object-cover rounded-sm">
+              <figcaption class="px-gutter-xs pb-gutter-xs">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">RO Water &amp; Wi-Fi Lounge</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Chilled RO hydration &amp; seating</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Membership Plans (4 Plans including 3-Day Free Trial, 1 Month ₹599, 4 Months ₹1,999, 12 Months ₹4,999) -->
+      <section id="plans" class="py-section border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Simple, Transparent Membership Plans
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+                Start with a 3-day free trial, pay month-to-month at ₹599, or save ₹397 on our popular 4-month plan.
+              </p>
+            </div>
+          </div>
+
+          <!-- Active Holiday Offer Banner -->
+          <div id="holiday-offer-banner" class="rounded border border-light-secondary bg-light-secondary-container text-light-on-secondary-container p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_offer</span>
+              <span class="font-title text-title-md" id="holiday-offer-text" data-design-text-token="title-md">
+                Holiday Special Active: Extra ₹150 OFF on 4-Month &amp; Annual Plans until Dec 31
+              </span>
+            </div>
+            <span id="holiday-offer-code" class="font-mono text-mono-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface self-start sm:self-auto" data-design-text-token="mono-md">
+              CODE: WINTERFIT
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+
+            <!-- Plan 1: 3-Day Free Trial -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container" data-design-text-token="label-md">New Members</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">3-Day Free Trial</h3>
+                  <div class="flex items-baseline gap-gutter-xs mt-gutter-xs">
+                    <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">₹0</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">/ 3 days</span>
+                  </div>
+                </div>
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">check_circle</span> Full gym &amp; cardio access</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">check_circle</span> Free Wi-Fi &amp; RO water</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">check_circle</span> 1 trainer orientation</li>
+                </ul>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant">
+                <button type="button" data-plan-id="trial" data-plan-label="3-Day Free Trial (₹0)" class="js-open-booking w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-10 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Book Free Trial</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Plan 2: 1 Month ₹599 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface" data-design-text-token="label-md">Flexible</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">1 Month Plan</h3>
+                  <div class="flex items-baseline gap-gutter-xs mt-gutter-xs">
+                    <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">₹599</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">/ month</span>
+                  </div>
+                </div>
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">check_circle</span> All strength &amp; cardio zones</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">check_circle</span> Free Wi-Fi &amp; RO water</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">check_circle</span> Locker &amp; shower access</li>
+                </ul>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant">
+                <button type="button" data-plan-id="monthly" data-plan-label="1 Month Plan (₹599)" class="js-open-booking w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-10 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Choose 1 Month</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Plan 3: 4 Months Saver ₹1,999 (Highlighted) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border-2 border-light-primary bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-primary/10 text-light-primary border border-light-primary/20" data-design-text-token="label-md">Best Value · Save ₹397</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">4 Months Saver</h3>
+                  <div class="flex items-baseline gap-gutter-sm mt-gutter-xs">
+                    <span class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">₹1,999</span>
+                    <span class="font-mono text-mono-md text-light-on-surface-variant line-through tabular-nums" data-design-text-token="mono-md">₹2,396</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">₹500/mo effective (599×4 = ₹2,396)</p>
+                </div>
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span> 4 months full access</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span> Custom workout &amp; diet chart</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span> Free Wi-Fi, RO water &amp; locker</li>
+                </ul>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant">
+                <button type="button" data-plan-id="four_month" data-plan-label="4 Months Saver Plan (₹1,999)" class="js-open-booking w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Choose 4-Month Plan</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Plan 4: 12 Months Annual ₹4,999 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container" data-design-text-token="label-md">Save ₹2,189</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">12 Months Annual</h3>
+                  <div class="flex items-baseline gap-gutter-sm mt-gutter-xs">
+                    <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">₹4,999</span>
+                    <span class="font-mono text-mono-md text-light-on-surface-variant line-through tabular-nums" data-design-text-token="mono-md">₹7,188</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">₹416/mo effective · 30-day freeze</p>
+                </div>
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">check_circle</span> Full year all-shift access</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">check_circle</span> Monthly body composition check</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">check_circle</span> Priority trainer support &amp; Wi-Fi</li>
+                </ul>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant">
+                <button type="button" data-plan-id="annual" data-plan-label="12 Months Annual Plan (₹4,999)" class="js-open-booking w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-10 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Choose Annual Plan</span>
+                </button>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-light-inverse-surface text-light-inverse-on-surface py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-headline text-headline-sm" data-design-text-token="headline-sm">IRONPULSE FITNESS</span>
+          <p class="font-body text-body-md opacity-90" data-design-text-token="body-md">
+            Plot 42, 2nd Floor, Main Market Road, Sector 14, Gurugram. Free two-wheeler parking behind building.
+          </p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-title text-title-md" data-design-text-token="title-md">Contact &amp; Desk</span>
+          <div class="flex items-center gap-gutter-sm font-mono text-mono-md tabular-nums">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+            <span>+91 98114 22090</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+            <span>Open Mon–Sat 5:30 AM–10:00 PM · Sun 7–11 AM</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-sm md:items-end justify-between">
+          <button type="button" data-plan-id="trial" data-plan-label="3-Day Free Trial (₹0)" class="js-open-booking inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            Book 3-Day Free Trial
+          </button>
+          <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-md opacity-90">
+            <a href="free-trial.html" class="hover:underline">3-Day Free Trial</a>
+            <a href="join-membership.html" class="hover:underline">Join Membership</a>
+            <a href="admin.html" class="hover:underline">Owner Admin</a>
+          </div>
+          <span class="font-body text-body-sm opacity-80" data-design-text-token="body-sm">© 2026 IronPulse Fitness. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Trial / Plan Booking Native Modal Dialog -->
+  <dialog id="booking-modal" closedby="any" aria-labelledby="booking-modal-title" class="w-full max-w-md rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg text-light-on-surface">
+    <div class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+        <h1 id="booking-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Reserve Your Spot</h1>
+        <button id="close-booking-modal" type="button" aria-label="Close modal" class="w-8 h-8 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="booking-form" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="booking-plan" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Selected Plan</label>
+          <input id="booking-plan" name="plan" type="text" readonly class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="booking-name" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full Name</label>
+          <input id="booking-name" name="name" type="text" autocomplete="name" required autofocus placeholder="e.g., Aman Verma" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="booking-phone" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Phone / WhatsApp</label>
+          <input id="booking-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+91 98xxx xxxxx" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+        <button id="booking-submit-btn" type="submit" class="w-full py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          Confirm Pass
+        </button>
+      </form>
+      <div id="booking-success" role="status" aria-live="polite" class="hidden rounded bg-success-container text-on-success-container p-gutter-sm font-body text-body-md"></div>
+      <div class="border-t border-light-outline-variant pt-gutter-sm flex items-center justify-between font-body text-body-sm text-light-on-surface-variant">
+        <span>Need full shift &amp; promo options?</span>
+        <a id="booking-full-page-link" href="free-trial.html" class="font-label text-label-md text-light-primary hover:underline">Open full page →</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      var modal = document.getElementById('booking-modal');
+      var form = document.getElementById('booking-form');
+      var planInput = document.getElementById('booking-plan');
+      var nameInput = document.getElementById('booking-name');
+      var phoneInput = document.getElementById('booking-phone');
+      var submitBtn = document.getElementById('booking-submit-btn');
+      var successBox = document.getElementById('booking-success');
+      var fullPageLink = document.getElementById('booking-full-page-link');
+      var selectedPlanId = 'trial';
+
+      window.IronPulse.setupDialogLightDismiss(modal);
+
+      function openBookingModal(planId, planLabel) {
+        selectedPlanId = planId || 'trial';
+        planInput.value = planLabel || '3-Day Free Trial (₹0)';
+        successBox.classList.add('hidden');
+        successBox.textContent = '';
+        if (selectedPlanId === 'trial') {
+          fullPageLink.href = 'free-trial.html';
+          fullPageLink.textContent = 'Open 3-Day Trial Pass →';
+        } else {
+          fullPageLink.href = 'join-membership.html?plan=' + encodeURIComponent(selectedPlanId);
+          fullPageLink.textContent = 'Full Checkout & Promo →';
+        }
+        modal.showModal();
+      }
+
+      document.querySelectorAll('.js-open-booking').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openBookingModal(btn.getAttribute('data-plan-id'), btn.getAttribute('data-plan-label'));
+        });
+      });
+
+      document.getElementById('close-booking-modal').addEventListener('click', function () {
+        modal.close();
+      });
+
+      // Gallery Tabs
+      var galleryTabs = document.querySelectorAll('.gallery-tab');
+      galleryTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var category = btn.getAttribute('data-category');
+          galleryTabs.forEach(function (el) {
+            el.setAttribute('aria-selected', 'false');
+            el.className = 'gallery-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-md';
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'gallery-tab px-gutter-md py-gutter-xs rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md';
+
+          document.querySelectorAll('.gallery-item').forEach(function (item) {
+            if (category === 'all' || item.getAttribute('data-category') === category) {
+              item.classList.remove('hidden');
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Submit Booking to Backend
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        try {
+          var result = await window.IronPulse.api.addMember({
+            name: nameInput.value,
+            phone: phoneInput.value,
+            planId: selectedPlanId
+          });
+          var extra = result.member && result.member.passId ? ' Pass ID: ' + result.member.passId + '.' : '';
+          successBox.textContent = 'Booked for ' + result.member.name + ' (' + planInput.value + ').' + extra + ' Show your phone number at reception!';
+          successBox.classList.remove('hidden');
+          form.reset();
+          planInput.value = selectedPlanId === 'trial' ? '3-Day Free Trial (₹0)' : result.member.planDisplay;
+        } catch (err) {
+          successBox.textContent = err.message || 'Could not complete booking.';
+          successBox.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      // Load live holiday offer from backend
+      window.IronPulse.api.getState().then(function (state) {
+        var offer = state && state.summary && state.summary.primaryOffer;
+        var banner = document.getElementById('holiday-offer-banner');
+        if (offer) {
+          banner.classList.remove('hidden');
+          document.getElementById('holiday-offer-text').textContent =
+            offer.title + ' Active: ' + offer.discount + ' on ' + offer.plan + ' (' + offer.dates + ')';
+          document.getElementById('holiday-offer-code').textContent = 'CODE: ' + offer.code;
+        } else {
+          banner.classList.add('hidden');
+        }
+      }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

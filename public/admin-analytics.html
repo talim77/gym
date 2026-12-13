@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IronPulse Fitness — Analytics</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Left Sidebar Navigation (Exact Shell Parity) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fitness_center</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">IRONPULSE</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Owner Admin</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto" aria-label="Admin">
+          <a href="admin.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-lg whitespace-nowrap">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span> Overview</span>
+          </a>
+          <a href="admin-fee-dues.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-lg whitespace-nowrap">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span> Fee Dues</span>
+            <span id="sidebar-due-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-sm bg-light-error text-light-on-error font-label text-label-md tabular-nums">7</span>
+          </a>
+          <a href="admin-analytics.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_up</span> Analytics
+          </a>
+          <a href="admin-offers.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_offer</span> Holiday Offers
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Shift Status</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Morning Shift · 34 checked in</span>
+          </div>
+        </div>
+        <a href="index.html" class="inline-flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary font-label text-label-md">
+          <span>View Public Website</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-7xl">
+
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Gym Growth &amp; Member Analytics
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Weekly and monthly new admissions, plan popularity, revenue split, and peak shift attendance
+          </p>
+        </div>
+        <span class="font-mono text-mono-md px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface tabular-nums">
+          Q4 2026 Report
+        </span>
+      </header>
+
+      <!-- Top Analytics KPIs -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+        <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant">New Users (This Week)</span>
+          <span id="an-week-joins" class="font-headline text-headline-lg text-light-primary tabular-nums">+18</span>
+          <span id="an-week-split" class="font-body text-body-sm text-success">12 paid · 6 free trials</span>
+        </article>
+        <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant">New Users (This Month)</span>
+          <span id="an-month-joins" class="font-headline text-headline-lg text-light-on-surface tabular-nums">+54</span>
+          <span id="an-month-growth" class="font-body text-body-sm text-success">+14.2% vs November</span>
+        </article>
+        <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant">Member Retention Rate</span>
+          <span id="an-retention" class="font-headline text-headline-lg text-light-secondary tabular-nums">84%</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">4-Month Saver leads renewals</span>
+        </article>
+        <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant">Trial-to-Paid Conversion</span>
+          <span id="an-conversion" class="font-headline text-headline-lg text-light-on-surface tabular-nums">68%</span>
+          <span id="an-conversion-sub" class="font-body text-body-sm text-light-on-surface-variant">19 of 28 trials joined</span>
+        </article>
+      </section>
+
+      <!-- Charts Split -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Monthly Joins Trend -->
+        <article class="lg:col-span-7 h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">6-Month New Member Admissions</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Monthly joiners from July to December 2026</p>
+            </div>
+            <span id="an-total-joins" class="font-mono text-mono-md text-light-primary tabular-nums">Total 264 joins</span>
+          </div>
+
+          <div id="monthly-chart" class="grid grid-cols-6 gap-gutter-md items-end h-52 pt-gutter-md">
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">34</span>
+              <div class="w-full rounded-sm bg-light-surface-container-high h-[52%]"></div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Jul</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">39</span>
+              <div class="w-full rounded-sm bg-light-surface-container-high h-[60%]"></div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Aug</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">42</span>
+              <div class="w-full rounded-sm bg-light-surface-container-high h-[65%]"></div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Sep</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">48</span>
+              <div class="w-full rounded-sm bg-light-secondary h-[76%]"></div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Oct</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">47</span>
+              <div class="w-full rounded-sm bg-light-secondary h-[74%]"></div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Nov</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">54</span>
+              <div class="w-full rounded-sm bg-light-primary h-[88%]"></div>
+              <span class="font-label text-label-md text-light-primary">Dec</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Plan Revenue & Peak Shift -->
+        <article class="lg:col-span-5 h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="border-b border-light-outline-variant pb-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Plan Revenue Breakdown</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Active members &amp; share by plan</p>
+          </div>
+
+          <div id="plan-bars" class="flex flex-col gap-gutter-md"></div>
+
+          <div class="border-t border-light-outline-variant pt-gutter-md flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface-variant">Peak Floor Traffic</span>
+            <span id="an-peak-traffic" class="font-mono text-mono-md text-light-on-surface tabular-nums">Evening 6:00–8:30 PM (72 avg)</span>
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      window.IronPulse.api.getState().then(function (state) {
+        var s = state.summary;
+        document.getElementById('sidebar-due-count').textContent = s.dueCount;
+        document.getElementById('an-week-joins').textContent = '+' + s.weeklyJoins;
+        document.getElementById('an-week-split').textContent = s.weeklyPaidJoins + ' paid · ' + s.weeklyTrialJoins + ' free trials';
+        document.getElementById('an-month-joins').textContent = '+' + s.monthlyJoins;
+        document.getElementById('an-month-growth').textContent = s.monthlyGrowthPct + ' vs November';
+        document.getElementById('an-retention').textContent = s.retentionRate + '%';
+        document.getElementById('an-conversion').textContent = s.conversionRate + '%';
+        document.getElementById('an-conversion-sub').textContent = s.trialsConverted + ' of ' + s.trialsTotalSample + ' trials joined';
+        document.getElementById('an-peak-traffic').textContent = s.peakTraffic;
+
+        var trend = state.analytics.monthlyTrend || [];
+        var totalJoins = trend.reduce(function (a, b) { return a + b.count; }, 0);
+        document.getElementById('an-total-joins').textContent = 'Total ' + totalJoins + ' joins';
+        var maxVal = Math.max.apply(null, trend.map(function (t) { return t.count; }).concat([61]));
+        document.getElementById('monthly-chart').innerHTML = trend.map(function (t, idx) {
+          var pct = Math.max(15, Math.round((t.count / maxVal) * 100));
+          var isLast = idx === trend.length - 1;
+          var barCls = isLast ? 'bg-light-primary' : (idx >= trend.length - 3 ? 'bg-light-secondary' : 'bg-light-surface-container-high');
+          var numCls = isLast ? 'text-light-primary' : 'text-light-on-surface-variant';
+          var lblCls = isLast ? 'font-label text-label-md text-light-primary' : 'font-body text-body-sm text-light-on-surface-variant';
+          return (
+            '<div class="flex flex-col items-center gap-gutter-xs h-full justify-end">' +
+              '<span class="font-mono text-mono-md ' + numCls + ' tabular-nums">' + t.count + '</span>' +
+              '<div class="w-full rounded-sm ' + barCls + '" style="height:' + pct + '%"></div>' +
+              '<span class="' + lblCls + '">' + window.IronPulse.escapeHtml(t.label) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        var pc = state.analytics.planCounts;
+        var sumPlans = Math.max(1, (pc.four_month || 0) + (pc.monthly || 0) + (pc.annual || 0) + (pc.trial || 0));
+        var rows = [
+          { label: '4 Months Saver (₹1,999)', count: pc.four_month || 0, suffix: 'members', bar: 'bg-light-primary' },
+          { label: '1 Month Plan (₹599)', count: pc.monthly || 0, suffix: 'members', bar: 'bg-light-secondary' },
+          { label: '12 Months Annual (₹4,999)', count: pc.annual || 0, suffix: 'members', bar: 'bg-light-tertiary' },
+          { label: '3-Day Free Trial (₹0)', count: pc.trial || 0, suffix: 'active', bar: 'bg-warning' }
+        ];
+        document.getElementById('plan-bars').innerHTML = rows.map(function (r) {
+          var pct = Math.round((r.count / sumPlans) * 100);
+          return (
+            '<div class="flex flex-col gap-gutter-xs">' +
+              '<div class="flex justify-between font-body text-body-md">' +
+                '<span>' + r.label + '</span>' +
+                '<span class="font-mono text-mono-md tabular-nums">' + r.count + ' ' + r.suffix + ' (' + pct + '%)</span>' +
+              '</div>' +
+              '<div class="w-full h-2.5 rounded-sm bg-light-surface-container">' +
+                '<div class="h-full rounded-sm ' + r.bar + '" style="width:' + pct + '%"></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      });
+    })();
+  </script>
+</body>
+</html>
