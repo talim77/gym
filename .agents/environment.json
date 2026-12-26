@@ -1,0 +1,9 @@
+{
+  "install": "npm ci --no-audit --no-fund && npm run build:css",
+  "terminals": [
+    {
+      "name": "Dev server",
+      "command": "npm start"
+    }
+  ]
+}
